@@ -1,0 +1,247 @@
+[
+    {
+        "id": 1,
+        "topic": "Diabetes",
+        "text": "1. Diabetes\nOverview\nDiabetes is a long-term condition in which blood glucose (sugar) is higher than normal because the body does not make\nenough insulin or cannot use insulin effectively.\nPossible signs and symptoms\nPossible signs include increased thirst, frequent urination, increased hunger, tiredness, blurred vision and unexplained\nweight changes. Some people have few or no symptoms.\nCauses and risk factors\nType 1 diabetes is related to an immune-system process that damages insulin-producing cells. Type 2 diabetes is\nassociated with insulin resistance and several factors, including family history, age and lifestyle.\nGeneral care and prevention\nDiagnosis requires blood tests. Healthy eating, regular physical activity and following a clinician's care plan can help\nmanage diabetes. Treatment differs by type and person; do not start or change medicines based on chatbot advice.\nReference: MedlinePlus – Diabetes\nhttps://medlineplus.gov/diabetes.html",
+        "source": "MedlinePlus – Diabetes",
+        "url": "https://medlineplus.gov/diabetes.html"
+    },
+    {
+        "id": 2,
+        "topic": "Diabetes",
+        "text": "ange medicines based on chatbot advice.\nReference: MedlinePlus – Diabetes\nhttps://medlineplus.gov/diabetes.html",
+        "source": "MedlinePlus – Diabetes",
+        "url": "https://medlineplus.gov/diabetes.html"
+    },
+    {
+        "id": 3,
+        "topic": "High Blood Pressure (Hypertension)",
+        "text": "2. High Blood Pressure (Hypertension)\nOverview\nBlood pressure is the force of blood pushing against artery walls. High blood pressure means this pressure stays higher\nthan recommended over time.\nPossible signs and symptoms\nHigh blood pressure often has no noticeable symptoms. A person may feel well even when readings are high, so\nmeasurement is important.\nCauses and risk factors\nRisk can be affected by age, family history, high-salt diet, physical inactivity, tobacco, excess alcohol and some health\nconditions.\nGeneral care and prevention\nRegular blood-pressure checks are important. Healthy eating, limiting salt, physical activity, avoiding tobacco and taking\nprescribed treatment as directed can help. A healthcare professional should interpret readings and advise on treatment.\nReference: MedlinePlus – High Blood Pressure\nhttps://medlineplus.gov/highbloodpressure.html",
+        "source": "MedlinePlus – High Blood Pressure",
+        "url": "https://medlineplus.gov/highbloodpressure.html"
+    },
+    {
+        "id": 4,
+        "topic": "High Blood Pressure (Hypertension)",
+        "text": "s.gov/highbloodpressure.html",
+        "source": "MedlinePlus – High Blood Pressure",
+        "url": "https://medlineplus.gov/highbloodpressure.html"
+    },
+    {
+        "id": 5,
+        "topic": "Asthma",
+        "text": "3. Asthma\nOverview\nAsthma is a long-term condition in which airways become inflamed and narrowed at times, making breathing difficult.\nPossible signs and symptoms\nSymptoms may include wheezing, coughing, chest tightness and shortness of breath. Symptoms can vary and may\nworsen at night, during exercise or after exposure to triggers.\nCauses and risk factors\nTriggers differ between people and can include allergens, smoke, air pollution, respiratory infections, cold air and\nexercise. Family history may also play a role.\nGeneral care and prevention\nA clinician can assess symptoms and lung function and create an asthma action plan. Avoiding known triggers and using\nprescribed inhalers correctly can help. Severe breathing difficulty needs urgent medical attention.\nReference: MedlinePlus – Asthma\nhttps://medlineplus.gov/asthma.html",
+        "source": "MedlinePlus – Asthma",
+        "url": "https://medlineplus.gov/asthma.html"
+    },
+    {
+        "id": 6,
+        "topic": "Cancer",
+        "text": "4. Cancer\nOverview\nCancer is a group of diseases in which abnormal cells grow without normal control and may invade nearby tissues or\nspread to other parts of the body.\nPossible signs and symptoms\nPossible warning signs vary widely and can include a new lump, unusual bleeding, a persistent cough, unexplained\nweight loss or a change in bowel or bladder habits. These signs can also have non-cancer causes.\nCauses and risk factors\nCancer can develop through a combination of genetic changes, ageing, environmental exposures, infections and\nlifestyle-related risk factors. Risk factors differ by cancer type.\nGeneral care and prevention\nScreening is recommended only for certain cancers and groups. Avoiding tobacco, limiting harmful exposures,\nvaccination where recommended and discussing persistent symptoms with a clinician can reduce some risks or support\nearlier detection. Diagnosis and treatment are cancer-specific.\nReference: MedlinePlus – Cancer\nhttps://medlineplus.gov/cancer.html",
+        "source": "MedlinePlus – Cancer",
+        "url": "https://medlineplus.gov/cancer.html"
+    },
+    {
+        "id": 7,
+        "topic": "Cancer",
+        "text": "support\nearlier detection. Diagnosis and treatment are cancer-specific.\nReference: MedlinePlus – Cancer\nhttps://medlineplus.gov/cancer.html",
+        "source": "MedlinePlus – Cancer",
+        "url": "https://medlineplus.gov/cancer.html"
+    },
+    {
+        "id": 8,
+        "topic": "Heart Disease",
+        "text": "5. Heart Disease\nOverview\nHeart disease refers to several conditions affecting the heart. Coronary artery disease is one common type and can\nreduce blood flow to the heart muscle.\nPossible signs and symptoms\nSymptoms may include chest discomfort, breathlessness, fatigue or pain in the arms, back, neck, jaw or stomach. Some\npeople have few symptoms until a serious event occurs.\nCauses and risk factors\nRisk factors include high blood pressure, high cholesterol, diabetes, tobacco use, physical inactivity, unhealthy diet, age\nand family history.\nGeneral care and prevention\nRisk assessment may include blood pressure, cholesterol and other tests. Not smoking, being active, eating a balanced\ndiet and managing diagnosed conditions can lower risk. New or severe chest pain, especially with breathlessness,\nsweating or faintness, needs emergency help.\nReference: WHO – Cardiovascular diseases\nhttps://www.who.int/health-topics/cardiovascular-diseases",
+        "source": "WHO – Cardiovascular diseases",
+        "url": "https://www.who.int/health-topics/cardiovascular-diseases"
+    },
+    {
+        "id": 9,
+        "topic": "Heart Disease",
+        "text": ".\nReference: WHO – Cardiovascular diseases\nhttps://www.who.int/health-topics/cardiovascular-diseases",
+        "source": "WHO – Cardiovascular diseases",
+        "url": "https://www.who.int/health-topics/cardiovascular-diseases"
+    },
+    {
+        "id": 10,
+        "topic": "Stroke",
+        "text": "6. Stroke\nOverview\nA stroke occurs when blood supply to part of the brain is interrupted or when bleeding occurs in or around the brain. Brain\ncells can be injured quickly.\nPossible signs and symptoms\nWarning signs can include sudden face drooping, weakness or numbness in an arm or leg (especially on one side),\ntrouble speaking, vision changes, loss of balance or a sudden severe headache.\nCauses and risk factors\nStroke risk is increased by high blood pressure, smoking, diabetes, high cholesterol, some heart conditions and older\nage.\nGeneral care and prevention\nA suspected stroke is an emergency: call local emergency services immediately, even if symptoms improve. Controlling\nblood pressure and other risk factors can help prevent strokes. Treatment depends on the stroke type and must be\nprovided urgently by professionals.\nReference: WHO – Cardiovascular diseases\nhttps://www.who.int/health-topics/cardiovascular-diseases",
+        "source": "WHO – Cardiovascular diseases",
+        "url": "https://www.who.int/health-topics/cardiovascular-diseases"
+    },
+    {
+        "id": 11,
+        "topic": "Stroke",
+        "text": "Cardiovascular diseases\nhttps://www.who.int/health-topics/cardiovascular-diseases",
+        "source": "WHO – Cardiovascular diseases",
+        "url": "https://www.who.int/health-topics/cardiovascular-diseases"
+    },
+    {
+        "id": 12,
+        "topic": "Anaemia",
+        "text": "7. Anaemia\nOverview\nAnaemia is a condition in which the blood has too little haemoglobin or too few healthy red blood cells to carry oxygen\neffectively.\nPossible signs and symptoms\nPossible symptoms include tiredness, weakness, dizziness, headache, pale skin and shortness of breath. Symptoms\ndepend on the cause and severity.\nCauses and risk factors\nCauses include iron, vitamin B12 or folate deficiency, blood loss, inherited conditions and some long-term illnesses.\nGeneral care and prevention\nA blood test can help identify anaemia and its possible cause. Treatment depends on the cause; supplements should not\nbe taken routinely without appropriate advice because not all anaemia is due to iron deficiency.\nReference: WHO – Anaemia\nhttps://www.who.int/health-topics/anaemia",
+        "source": "WHO – Anaemia",
+        "url": "https://www.who.int/health-topics/anaemia"
+    },
+    {
+        "id": 13,
+        "topic": "Obesity and Overweight",
+        "text": "8. Obesity and Overweight\nOverview\nOverweight and obesity involve excess body fat that can affect health. Body mass index (BMI) is one screening measure,\nbut it does not describe health on its own.\nPossible signs and symptoms\nThere may be no specific symptoms. Health effects can include reduced mobility, sleep problems and increased risk of\nconditions such as type 2 diabetes and cardiovascular disease.\nCauses and risk factors\nMany factors interact, including food environment, activity, sleep, genetics, medicines, stress and social conditions. It is\nnot simply a matter of willpower.\nGeneral care and prevention\nSupportive approaches may include sustainable eating patterns, enjoyable physical activity, sleep support and\nprofessional care when needed. Avoid extreme diets or unproven weight-loss products.\nReference: WHO – Obesity\nhttps://www.who.int/health-topics/obesity",
+        "source": "WHO – Obesity",
+        "url": "https://www.who.int/health-topics/obesity"
+    },
+    {
+        "id": 14,
+        "topic": "Obesity and Overweight",
+        "text": "ho.int/health-topics/obesity",
+        "source": "WHO – Obesity",
+        "url": "https://www.who.int/health-topics/obesity"
+    },
+    {
+        "id": 15,
+        "topic": "Influenza (Seasonal Flu)",
+        "text": "9. Influenza (Seasonal Flu)\nOverview\nInfluenza is a contagious respiratory infection caused by influenza viruses. It can range from mild illness to severe\ndisease.\nPossible signs and symptoms\nCommon symptoms include sudden fever or chills, cough, sore throat, runny or blocked nose, muscle aches, headache\nand tiredness. Not everyone has a fever.\nCauses and risk factors\nIt spreads mainly through respiratory particles from infected people. Older adults, young children, pregnant people and\npeople with some medical conditions may be at higher risk of complications.\nGeneral care and prevention\nVaccination is an important prevention measure. Rest and fluids may help with uncomplicated illness. People at higher\nrisk or with severe symptoms should contact a healthcare professional promptly; antiviral treatment decisions are\ntime-sensitive and clinician-led.\nReference: WHO – Influenza (seasonal)\nhttps://www.who.int/health-topics/influenza-seasonal",
+        "source": "WHO – Influenza (seasonal)",
+        "url": "https://www.who.int/health-topics/influenza-seasonal"
+    },
+    {
+        "id": 16,
+        "topic": "Influenza (Seasonal Flu)",
+        "text": "ician-led.\nReference: WHO – Influenza (seasonal)\nhttps://www.who.int/health-topics/influenza-seasonal",
+        "source": "WHO – Influenza (seasonal)",
+        "url": "https://www.who.int/health-topics/influenza-seasonal"
+    },
+    {
+        "id": 17,
+        "topic": "COVID-19",
+        "text": "10. COVID-19\nOverview\nCOVID-19 is an infectious disease caused by the SARS-CoV-2 virus. It mainly affects the respiratory system but can\naffect other parts of the body.\nPossible signs and symptoms\nSymptoms can include fever, cough, sore throat, tiredness, runny nose, headache, body aches and changes in smell or\ntaste. Some people have no symptoms.\nCauses and risk factors\nThe virus spreads mainly through infectious respiratory particles. Risk of severe illness is higher for some older people\nand people with certain underlying health conditions.\nGeneral care and prevention\nFollow current local public-health guidance on vaccination, staying home when ill, ventilation and testing. Seek medical\nadvice for worsening symptoms; severe difficulty breathing, persistent chest pain or new confusion needs urgent help.\nReference: WHO – Coronavirus disease (COVID-19)\nhttps://www.who.int/health-topics/coronavirus",
+        "source": "WHO – Coronavirus disease (COVID-19)",
+        "url": "https://www.who.int/health-topics/coronavirus"
+    },
+    {
+        "id": 18,
+        "topic": "COVID-19",
+        "text": "ase (COVID-19)\nhttps://www.who.int/health-topics/coronavirus",
+        "source": "WHO – Coronavirus disease (COVID-19)",
+        "url": "https://www.who.int/health-topics/coronavirus"
+    },
+    {
+        "id": 19,
+        "topic": "Tuberculosis (TB)",
+        "text": "11. Tuberculosis (TB)\nOverview\nTuberculosis is an infectious disease caused by bacteria. It most often affects the lungs but can affect other parts of the\nbody.\nPossible signs and symptoms\nPulmonary TB may cause a cough lasting several weeks, chest pain, coughing up blood, fever, night sweats, tiredness\nand weight loss. Symptoms can vary.\nCauses and risk factors\nTB bacteria spread through the air when a person with infectious TB of the lungs or throat coughs, speaks or sings. Close\ncontact and some health conditions can increase risk.\nGeneral care and prevention\nTB can be diagnosed with appropriate tests and is treatable with a combination of medicines over a prescribed period.\nComplete the full treatment plan and follow public-health advice; do not stop TB medicines without professional guidance.\nReference: WHO – Tuberculosis\nhttps://www.who.int/health-topics/tuberculosis",
+        "source": "WHO – Tuberculosis",
+        "url": "https://www.who.int/health-topics/tuberculosis"
+    },
+    {
+        "id": 20,
+        "topic": "Tuberculosis (TB)",
+        "text": ".who.int/health-topics/tuberculosis",
+        "source": "WHO – Tuberculosis",
+        "url": "https://www.who.int/health-topics/tuberculosis"
+    },
+    {
+        "id": 21,
+        "topic": "Malaria",
+        "text": "12. Malaria\nOverview\nMalaria is a potentially serious disease caused by Plasmodium parasites and transmitted to people through bites of\ninfected female Anopheles mosquitoes.\nPossible signs and symptoms\nSymptoms can include fever, chills, headache, muscle aches, tiredness, nausea and vomiting. Symptoms may appear\nafter a delay following exposure.\nCauses and risk factors\nRisk is linked to exposure to infected mosquitoes in areas where malaria is present. Severe malaria can become\nlife-threatening, particularly in young children and other vulnerable groups.\nGeneral care and prevention\nFever during or after travel to a malaria-risk area needs prompt medical assessment and testing. Prevention may include\nmosquito-bite protection and clinician-advised preventive medicines for travel. Treatment must be selected by a\nhealthcare professional.\nReference: WHO – Malaria\nhttps://www.who.int/health-topics/malaria",
+        "source": "WHO – Malaria",
+        "url": "https://www.who.int/health-topics/malaria"
+    },
+    {
+        "id": 22,
+        "topic": "Malaria",
+        "text": "rence: WHO – Malaria\nhttps://www.who.int/health-topics/malaria",
+        "source": "WHO – Malaria",
+        "url": "https://www.who.int/health-topics/malaria"
+    },
+    {
+        "id": 23,
+        "topic": "Dengue",
+        "text": "13. Dengue\nOverview\nDengue is a viral infection transmitted to people through infected Aedes mosquitoes. It is common in many tropical and\nsubtropical areas.\nPossible signs and symptoms\nSymptoms can include high fever, headache, pain behind the eyes, muscle and joint pain, nausea, vomiting and rash.\nWarning signs of severe dengue can include severe abdominal pain, persistent vomiting, bleeding or unusual\ntiredness/restlessness.\nCauses and risk factors\nDengue spreads through bites from infected mosquitoes. A previous dengue infection can increase the risk of severe\ndisease during a later infection.\nGeneral care and prevention\nPrevent mosquito bites and remove standing water where mosquitoes breed. Anyone with suspected dengue should\nseek medical advice. Warning signs require urgent medical care. Avoid self-medicating; some pain medicines can\nincrease bleeding risk in dengue.\nReference: WHO – Dengue and severe dengue\nhttps://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-deng",
+        "source": "WHO – Dengue and severe dengue",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue"
+    },
+    {
+        "id": 24,
+        "topic": "Dengue",
+        "text": "an\nincrease bleeding risk in dengue.\nReference: WHO – Dengue and severe dengue\nhttps://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+        "source": "WHO – Dengue and severe dengue",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue"
+    },
+    {
+        "id": 25,
+        "topic": "Diarrhoea and Dehydration",
+        "text": "14. Diarrhoea and Dehydration\nOverview\nDiarrhoea means passing loose or watery stools more often than usual. It can lead to dehydration when the body loses\nmore fluid than it takes in.\nPossible signs and symptoms\nSymptoms may include loose stools, stomach cramps, nausea and vomiting. Signs of dehydration can include thirst, dry\nmouth, dark or reduced urine, dizziness and unusual sleepiness.\nCauses and risk factors\nCauses include infections, contaminated food or water, food intolerance and some medicines. Babies, young children\nand older adults can become dehydrated more quickly.\nGeneral care and prevention\nReplacing lost fluids is important; oral rehydration solution may be recommended by a health professional or pharmacist.\nSeek care for blood in stool, severe pain, signs of dehydration, persistent symptoms or illness in a very young child.\nReference: NHS – Diarrhoea and vomiting\nhttps://www.nhs.uk/symptoms/diarrhoea-and-vomiting/",
+        "source": "NHS – Diarrhoea and vomiting",
+        "url": "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/"
+    },
+    {
+        "id": 26,
+        "topic": "Diarrhoea and Dehydration",
+        "text": "ld.\nReference: NHS – Diarrhoea and vomiting\nhttps://www.nhs.uk/symptoms/diarrhoea-and-vomiting/",
+        "source": "NHS – Diarrhoea and vomiting",
+        "url": "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/"
+    },
+    {
+        "id": 27,
+        "topic": "Acid Reflux and GERD",
+        "text": "15. Acid Reflux and GERD\nOverview\nAcid reflux occurs when stomach contents flow back into the food pipe (oesophagus). Frequent or persistent reflux may\nbe called gastro-oesophageal reflux disease (GERD).\nPossible signs and symptoms\nCommon symptoms include a burning feeling in the chest (heartburn), sour or bitter fluid coming into the mouth and\nsymptoms after meals or when lying down. Some people have cough or swallowing symptoms.\nCauses and risk factors\nReflux can be related to relaxation of the valve between the stomach and oesophagus, certain foods or drinks, larger\nmeals, smoking, pregnancy and some medicines.\nGeneral care and prevention\nChanges such as avoiding personal triggers, not lying down soon after meals and seeking advice about persistent\nsymptoms may help. Chest pain must not automatically be assumed to be reflux; new, severe or unexplained chest pain\nneeds urgent assessment.\nReference: MedlinePlus – GERD\nhttps://medlineplus.gov/gerd.html",
+        "source": "MedlinePlus – GERD",
+        "url": "https://medlineplus.gov/gerd.html"
+    },
+    {
+        "id": 28,
+        "topic": "Acid Reflux and GERD",
+        "text": "e or unexplained chest pain\nneeds urgent assessment.\nReference: MedlinePlus – GERD\nhttps://medlineplus.gov/gerd.html",
+        "source": "MedlinePlus – GERD",
+        "url": "https://medlineplus.gov/gerd.html"
+    },
+    {
+        "id": 29,
+        "topic": "Anxiety",
+        "text": "16. Anxiety\nOverview\nAnxiety is a feeling of worry, fear or unease. It is a normal response at times, but ongoing or intense anxiety that affects\ndaily life may need support.\nPossible signs and symptoms\nSymptoms can include excessive worry, restlessness, difficulty concentrating, sleep problems, a racing heartbeat,\nsweating, trembling, dizziness or stomach discomfort.\nCauses and risk factors\nAnxiety can be influenced by life events, stress, health conditions, family history and other biological or environmental\nfactors.\nGeneral care and prevention\nTalking therapies, practical coping strategies and, in some cases, clinician-prescribed treatment can help. A healthcare or\nmental-health professional can assess persistent symptoms. A chatbot cannot diagnose an anxiety disorder.\nReference: NHS – Anxiety, fear and panic\nhttps://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/anxiety-fear-panic/",
+        "source": "NHS – Anxiety, fear and panic",
+        "url": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/anxiety-fear-panic/"
+    },
+    {
+        "id": 30,
+        "topic": "Anxiety",
+        "text": "-health/feelings-symptoms-behaviours/feelings-and-symptoms/anxiety-fear-panic/",
+        "source": "NHS – Anxiety, fear and panic",
+        "url": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/anxiety-fear-panic/"
+    },
+    {
+        "id": 31,
+        "topic": "Depression",
+        "text": "17. Depression\nOverview\nDepression is a mental health condition that can cause persistent low mood or loss of interest and affect thoughts,\nfeelings and everyday activities.\nPossible signs and symptoms\nPossible symptoms include low mood, loss of interest, low energy, changes in sleep or appetite, difficulty concentrating,\nfeelings of worthlessness or hopelessness. Symptoms and severity vary.\nCauses and risk factors\nDepression can involve a mix of biological, psychological and social factors, including stressful events, health conditions\nand family history.\nGeneral care and prevention\nEffective support can include psychological therapies, social support and medication prescribed by a qualified\nprofessional. If someone may harm themselves or is in immediate danger, seek urgent local emergency or crisis support.\nReference: WHO – Depression\nhttps://www.who.int/news-room/fact-sheets/detail/depression",
+        "source": "WHO – Depression",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/depression"
+    },
+    {
+        "id": 32,
+        "topic": "Depression",
+        "text": "ttps://www.who.int/news-room/fact-sheets/detail/depression",
+        "source": "WHO – Depression",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/depression"
+    },
+    {
+        "id": 33,
+        "topic": "Healthy Diet and Physical Activity",
+        "text": "18. Healthy Diet and Physical Activity\nOverview\nA healthy lifestyle includes a varied, balanced diet and regular physical activity suited to a person's age, abilities and\nhealth.\nPossible signs and symptoms\nThis is a health-promotion topic rather than a disease. Individual nutrition and activity needs vary with age, pregnancy,\ndisability, medical conditions and other circumstances.\nCauses and risk factors\nFood access, work and living environments, sleep, stress, culture, income and health conditions can all influence eating\nand activity patterns.\nGeneral care and prevention\nChoose a variety of foods, include fruits and vegetables, limit excess salt and free sugars, and be active in ways that are\nsafe and sustainable. People with medical conditions or special dietary needs should seek individualized advice.\nReference: WHO – Healthy diet; WHO – Physical activity\nhttps://www.who.int/news-room/fact-sheets/detail/healthy-diet ; https://www.who.int/news-room/fact-sheets/detail/physical-activ",
+        "source": "WHO – Healthy diet; WHO – Physical activity",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet; https://www.who.int/news-room/fact-sheets/detail/physical-activity; https://medlineplus.gov/all_healthtopics.html; https://www.who.int/health-topics; https://www.who.int/india/health-topics/; https://www.nhs.uk/conditions/"
+    },
+    {
+        "id": 34,
+        "topic": "Healthy Diet and Physical Activity",
+        "text": "HO – Physical activity\nhttps://www.who.int/news-room/fact-sheets/detail/healthy-diet ; https://www.who.int/news-room/fact-sheets/detail/physical-activity\nRAG and chatbot implementation notes\n Extract the text from this PDF and retain the topic headings and reference URLs.\n Chunk the extracted text with overlap. Prefer keeping each topic heading and its content together where practical.\n Store the source name and URL as metadata for every chunk, so answers can show references.\n Retrieve relevant chunks for each user question. Similarity scores are ranking signals, not medical confidence or proof\nof correctness.\n If retrieved context is missing or does not support an answer, the chatbot should say it cannot find enough information in\nits knowledge base.\n For medical safety, use a separate emergency-response layer and encourage professional assessment for concerning\nsymptoms.\nPrimary source directories\nMedlinePlus – All Health Topics\nhttps://medlineplus.gov/all_healthtopics.html\nWHO",
+        "source": "WHO – Healthy diet; WHO – Physical activity",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet; https://www.who.int/news-room/fact-sheets/detail/physical-activity; https://medlineplus.gov/all_healthtopics.html; https://www.who.int/health-topics; https://www.who.int/india/health-topics/; https://www.nhs.uk/conditions/"
+    },
+    {
+        "id": 35,
+        "topic": "Healthy Diet and Physical Activity",
+        "text": "ional assessment for concerning\nsymptoms.\nPrimary source directories\nMedlinePlus – All Health Topics\nhttps://medlineplus.gov/all_healthtopics.html\nWHO – Health Topics\nhttps://www.who.int/health-topics\nWHO India – Health Topics\nhttps://www.who.int/india/health-topics/\nNHS – Health A to Z\nhttps://www.nhs.uk/conditions/",
+        "source": "WHO – Healthy diet; WHO – Physical activity",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet; https://www.who.int/news-room/fact-sheets/detail/physical-activity; https://medlineplus.gov/all_healthtopics.html; https://www.who.int/health-topics; https://www.who.int/india/health-topics/; https://www.nhs.uk/conditions/"
+    }
+]

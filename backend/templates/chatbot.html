@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Medical Health Assistant</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="chatbot-container">
+        <h2>Medical Health Assistant</h2>
+        <p>Ask me your general health questions.</p>
+
+        <div id="chatMessages">
+            <div class="bot-message">
+                Hello! How can I help you today?
+            </div>
+        </div>
+
+        <div class="chat-input">
+            <input
+                type="text"
+                id="userMessage"
+                placeholder="Type your health question..."
+            >
+
+            <button onclick="sendMessage()">
+                Send
+            </button>
+        </div>
+
+        <p class="disclaimer">
+            This chatbot provides general health information,
+            not medical diagnosis or treatment.
+        </p>
+    </div>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>

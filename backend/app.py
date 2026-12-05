@@ -1,5 +1,6 @@
-
 from flask import Flask
+
+from backend.chatbot.routes import chatbot_bp
 
 from backend.routes.patient import patient_bp
 from backend.routes.medicine import medicine_bp
@@ -18,7 +19,10 @@ app = Flask(__name__)
 # Create database tables
 Base.metadata.create_all(bind=engine)
 
-# Register application modules
+# Register chatbot
+app.register_blueprint(chatbot_bp)
+
+# Register Agentic AI modules
 app.register_blueprint(patient_bp)
 app.register_blueprint(medicine_bp)
 app.register_blueprint(reminder_bp)

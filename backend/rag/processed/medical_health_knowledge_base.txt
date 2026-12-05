@@ -1,0 +1,337 @@
+Medical Health Knowledge Base | Educational use only Page 1
+MEDICAL HEALTH
+KNOWLEDGE BASE
+A starter reference for an AI Health Assistant using Retrieval-Augmented Generation (RAG)
+18 health topics | Simple English | Topic summaries | Trusted reference links
+This document is a compact educational starter knowledge base. It is designed to be extracted, divided into text chunks,
+embedded and searched by a student RAG chatbot. Each topic includes an overview, possible signs, common causes or
+risk factors, general care or prevention information, and a reference link.
+IMPORTANT SAFETY NOTICE: This document is not a diagnostic or treatment guide. Symptoms can have many
+causes, and information here is not a substitute for assessment by a qualified healthcare professional. The
+chatbot must not diagnose, prescribe medicines or doses, or advise users to delay urgent care. For
+emergencies, users should contact local emergency services immediately.
+Coverage
+1. Diabetes
+2. High Blood Pressure (Hypertension)
+3. Asthma
+4. Cancer
+5. Heart Disease
+6. Stroke
+7. Anaemia
+8. Obesity and Overweight
+9. Influenza (Seasonal Flu)
+10. COVID-19
+11. Tuberculosis (TB)
+12. Malaria
+13. Dengue
+14. Diarrhoea and Dehydration
+15. Acid Reflux and GERD
+16. Anxiety
+17. Depression
+Medical Health Knowledge Base | Educational use only Page 2
+18. Healthy Diet and Physical Activity
+Medical Health Knowledge Base | Educational use only Page 3
+1. Diabetes
+Overview
+Diabetes is a long-term condition in which blood glucose (sugar) is higher than normal because the body does not make
+enough insulin or cannot use insulin effectively.
+Possible signs and symptoms
+Possible signs include increased thirst, frequent urination, increased hunger, tiredness, blurred vision and unexplained
+weight changes. Some people have few or no symptoms.
+Causes and risk factors
+Type 1 diabetes is related to an immune-system process that damages insulin-producing cells. Type 2 diabetes is
+associated with insulin resistance and several factors, including family history, age and lifestyle.
+General care and prevention
+Diagnosis requires blood tests. Healthy eating, regular physical activity and following a clinician's care plan can help
+manage diabetes. Treatment differs by type and person; do not start or change medicines based on chatbot advice.
+Reference: MedlinePlus – Diabetes
+https://medlineplus.gov/diabetes.html
+2. High Blood Pressure (Hypertension)
+Overview
+Blood pressure is the force of blood pushing against artery walls. High blood pressure means this pressure stays higher
+than recommended over time.
+Possible signs and symptoms
+High blood pressure often has no noticeable symptoms. A person may feel well even when readings are high, so
+measurement is important.
+Causes and risk factors
+Risk can be affected by age, family history, high-salt diet, physical inactivity, tobacco, excess alcohol and some health
+conditions.
+General care and prevention
+Regular blood-pressure checks are important. Healthy eating, limiting salt, physical activity, avoiding tobacco and taking
+prescribed treatment as directed can help. A healthcare professional should interpret readings and advise on treatment.
+Reference: MedlinePlus – High Blood Pressure
+https://medlineplus.gov/highbloodpressure.html
+Medical Health Knowledge Base | Educational use only Page 4
+3. Asthma
+Overview
+Asthma is a long-term condition in which airways become inflamed and narrowed at times, making breathing difficult.
+Possible signs and symptoms
+Symptoms may include wheezing, coughing, chest tightness and shortness of breath. Symptoms can vary and may
+worsen at night, during exercise or after exposure to triggers.
+Causes and risk factors
+Triggers differ between people and can include allergens, smoke, air pollution, respiratory infections, cold air and
+exercise. Family history may also play a role.
+General care and prevention
+A clinician can assess symptoms and lung function and create an asthma action plan. Avoiding known triggers and using
+prescribed inhalers correctly can help. Severe breathing difficulty needs urgent medical attention.
+Reference: MedlinePlus – Asthma
+https://medlineplus.gov/asthma.html
+4. Cancer
+Overview
+Cancer is a group of diseases in which abnormal cells grow without normal control and may invade nearby tissues or
+spread to other parts of the body.
+Possible signs and symptoms
+Possible warning signs vary widely and can include a new lump, unusual bleeding, a persistent cough, unexplained
+weight loss or a change in bowel or bladder habits. These signs can also have non-cancer causes.
+Causes and risk factors
+Cancer can develop through a combination of genetic changes, ageing, environmental exposures, infections and
+lifestyle-related risk factors. Risk factors differ by cancer type.
+General care and prevention
+Screening is recommended only for certain cancers and groups. Avoiding tobacco, limiting harmful exposures,
+vaccination where recommended and discussing persistent symptoms with a clinician can reduce some risks or support
+earlier detection. Diagnosis and treatment are cancer-specific.
+Reference: MedlinePlus – Cancer
+https://medlineplus.gov/cancer.html
+Medical Health Knowledge Base | Educational use only Page 5
+5. Heart Disease
+Overview
+Heart disease refers to several conditions affecting the heart. Coronary artery disease is one common type and can
+reduce blood flow to the heart muscle.
+Possible signs and symptoms
+Symptoms may include chest discomfort, breathlessness, fatigue or pain in the arms, back, neck, jaw or stomach. Some
+people have few symptoms until a serious event occurs.
+Causes and risk factors
+Risk factors include high blood pressure, high cholesterol, diabetes, tobacco use, physical inactivity, unhealthy diet, age
+and family history.
+General care and prevention
+Risk assessment may include blood pressure, cholesterol and other tests. Not smoking, being active, eating a balanced
+diet and managing diagnosed conditions can lower risk. New or severe chest pain, especially with breathlessness,
+sweating or faintness, needs emergency help.
+Reference: WHO – Cardiovascular diseases
+https://www.who.int/health-topics/cardiovascular-diseases
+6. Stroke
+Overview
+A stroke occurs when blood supply to part of the brain is interrupted or when bleeding occurs in or around the brain. Brain
+cells can be injured quickly.
+Possible signs and symptoms
+Warning signs can include sudden face drooping, weakness or numbness in an arm or leg (especially on one side),
+trouble speaking, vision changes, loss of balance or a sudden severe headache.
+Causes and risk factors
+Stroke risk is increased by high blood pressure, smoking, diabetes, high cholesterol, some heart conditions and older
+age.
+General care and prevention
+A suspected stroke is an emergency: call local emergency services immediately, even if symptoms improve. Controlling
+blood pressure and other risk factors can help prevent strokes. Treatment depends on the stroke type and must be
+provided urgently by professionals.
+Reference: WHO – Cardiovascular diseases
+https://www.who.int/health-topics/cardiovascular-diseases
+Medical Health Knowledge Base | Educational use only Page 6
+7. Anaemia
+Overview
+Anaemia is a condition in which the blood has too little haemoglobin or too few healthy red blood cells to carry oxygen
+effectively.
+Possible signs and symptoms
+Possible symptoms include tiredness, weakness, dizziness, headache, pale skin and shortness of breath. Symptoms
+depend on the cause and severity.
+Causes and risk factors
+Causes include iron, vitamin B12 or folate deficiency, blood loss, inherited conditions and some long-term illnesses.
+General care and prevention
+A blood test can help identify anaemia and its possible cause. Treatment depends on the cause; supplements should not
+be taken routinely without appropriate advice because not all anaemia is due to iron deficiency.
+Reference: WHO – Anaemia
+https://www.who.int/health-topics/anaemia
+8. Obesity and Overweight
+Overview
+Overweight and obesity involve excess body fat that can affect health. Body mass index (BMI) is one screening measure,
+but it does not describe health on its own.
+Possible signs and symptoms
+There may be no specific symptoms. Health effects can include reduced mobility, sleep problems and increased risk of
+conditions such as type 2 diabetes and cardiovascular disease.
+Causes and risk factors
+Many factors interact, including food environment, activity, sleep, genetics, medicines, stress and social conditions. It is
+not simply a matter of willpower.
+General care and prevention
+Supportive approaches may include sustainable eating patterns, enjoyable physical activity, sleep support and
+professional care when needed. Avoid extreme diets or unproven weight-loss products.
+Reference: WHO – Obesity
+https://www.who.int/health-topics/obesity
+Medical Health Knowledge Base | Educational use only Page 7
+9. Influenza (Seasonal Flu)
+Overview
+Influenza is a contagious respiratory infection caused by influenza viruses. It can range from mild illness to severe
+disease.
+Possible signs and symptoms
+Common symptoms include sudden fever or chills, cough, sore throat, runny or blocked nose, muscle aches, headache
+and tiredness. Not everyone has a fever.
+Causes and risk factors
+It spreads mainly through respiratory particles from infected people. Older adults, young children, pregnant people and
+people with some medical conditions may be at higher risk of complications.
+General care and prevention
+Vaccination is an important prevention measure. Rest and fluids may help with uncomplicated illness. People at higher
+risk or with severe symptoms should contact a healthcare professional promptly; antiviral treatment decisions are
+time-sensitive and clinician-led.
+Reference: WHO – Influenza (seasonal)
+https://www.who.int/health-topics/influenza-seasonal
+10. COVID-19
+Overview
+COVID-19 is an infectious disease caused by the SARS-CoV-2 virus. It mainly affects the respiratory system but can
+affect other parts of the body.
+Possible signs and symptoms
+Symptoms can include fever, cough, sore throat, tiredness, runny nose, headache, body aches and changes in smell or
+taste. Some people have no symptoms.
+Causes and risk factors
+The virus spreads mainly through infectious respiratory particles. Risk of severe illness is higher for some older people
+and people with certain underlying health conditions.
+General care and prevention
+Follow current local public-health guidance on vaccination, staying home when ill, ventilation and testing. Seek medical
+advice for worsening symptoms; severe difficulty breathing, persistent chest pain or new confusion needs urgent help.
+Reference: WHO – Coronavirus disease (COVID-19)
+https://www.who.int/health-topics/coronavirus
+Medical Health Knowledge Base | Educational use only Page 8
+11. Tuberculosis (TB)
+Overview
+Tuberculosis is an infectious disease caused by bacteria. It most often affects the lungs but can affect other parts of the
+body.
+Possible signs and symptoms
+Pulmonary TB may cause a cough lasting several weeks, chest pain, coughing up blood, fever, night sweats, tiredness
+and weight loss. Symptoms can vary.
+Causes and risk factors
+TB bacteria spread through the air when a person with infectious TB of the lungs or throat coughs, speaks or sings. Close
+contact and some health conditions can increase risk.
+General care and prevention
+TB can be diagnosed with appropriate tests and is treatable with a combination of medicines over a prescribed period.
+Complete the full treatment plan and follow public-health advice; do not stop TB medicines without professional guidance.
+Reference: WHO – Tuberculosis
+https://www.who.int/health-topics/tuberculosis
+12. Malaria
+Overview
+Malaria is a potentially serious disease caused by Plasmodium parasites and transmitted to people through bites of
+infected female Anopheles mosquitoes.
+Possible signs and symptoms
+Symptoms can include fever, chills, headache, muscle aches, tiredness, nausea and vomiting. Symptoms may appear
+after a delay following exposure.
+Causes and risk factors
+Risk is linked to exposure to infected mosquitoes in areas where malaria is present. Severe malaria can become
+life-threatening, particularly in young children and other vulnerable groups.
+General care and prevention
+Fever during or after travel to a malaria-risk area needs prompt medical assessment and testing. Prevention may include
+mosquito-bite protection and clinician-advised preventive medicines for travel. Treatment must be selected by a
+healthcare professional.
+Reference: WHO – Malaria
+https://www.who.int/health-topics/malaria
+Medical Health Knowledge Base | Educational use only Page 9
+13. Dengue
+Overview
+Dengue is a viral infection transmitted to people through infected Aedes mosquitoes. It is common in many tropical and
+subtropical areas.
+Possible signs and symptoms
+Symptoms can include high fever, headache, pain behind the eyes, muscle and joint pain, nausea, vomiting and rash.
+Warning signs of severe dengue can include severe abdominal pain, persistent vomiting, bleeding or unusual
+tiredness/restlessness.
+Causes and risk factors
+Dengue spreads through bites from infected mosquitoes. A previous dengue infection can increase the risk of severe
+disease during a later infection.
+General care and prevention
+Prevent mosquito bites and remove standing water where mosquitoes breed. Anyone with suspected dengue should
+seek medical advice. Warning signs require urgent medical care. Avoid self-medicating; some pain medicines can
+increase bleeding risk in dengue.
+Reference: WHO – Dengue and severe dengue
+https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue
+14. Diarrhoea and Dehydration
+Overview
+Diarrhoea means passing loose or watery stools more often than usual. It can lead to dehydration when the body loses
+more fluid than it takes in.
+Possible signs and symptoms
+Symptoms may include loose stools, stomach cramps, nausea and vomiting. Signs of dehydration can include thirst, dry
+mouth, dark or reduced urine, dizziness and unusual sleepiness.
+Causes and risk factors
+Causes include infections, contaminated food or water, food intolerance and some medicines. Babies, young children
+and older adults can become dehydrated more quickly.
+General care and prevention
+Replacing lost fluids is important; oral rehydration solution may be recommended by a health professional or pharmacist.
+Seek care for blood in stool, severe pain, signs of dehydration, persistent symptoms or illness in a very young child.
+Reference: NHS – Diarrhoea and vomiting
+https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/
+Medical Health Knowledge Base | Educational use only Page 10
+15. Acid Reflux and GERD
+Overview
+Acid reflux occurs when stomach contents flow back into the food pipe (oesophagus). Frequent or persistent reflux may
+be called gastro-oesophageal reflux disease (GERD).
+Possible signs and symptoms
+Common symptoms include a burning feeling in the chest (heartburn), sour or bitter fluid coming into the mouth and
+symptoms after meals or when lying down. Some people have cough or swallowing symptoms.
+Causes and risk factors
+Reflux can be related to relaxation of the valve between the stomach and oesophagus, certain foods or drinks, larger
+meals, smoking, pregnancy and some medicines.
+General care and prevention
+Changes such as avoiding personal triggers, not lying down soon after meals and seeking advice about persistent
+symptoms may help. Chest pain must not automatically be assumed to be reflux; new, severe or unexplained chest pain
+needs urgent assessment.
+Reference: MedlinePlus – GERD
+https://medlineplus.gov/gerd.html
+16. Anxiety
+Overview
+Anxiety is a feeling of worry, fear or unease. It is a normal response at times, but ongoing or intense anxiety that affects
+daily life may need support.
+Possible signs and symptoms
+Symptoms can include excessive worry, restlessness, difficulty concentrating, sleep problems, a racing heartbeat,
+sweating, trembling, dizziness or stomach discomfort.
+Causes and risk factors
+Anxiety can be influenced by life events, stress, health conditions, family history and other biological or environmental
+factors.
+General care and prevention
+Talking therapies, practical coping strategies and, in some cases, clinician-prescribed treatment can help. A healthcare or
+mental-health professional can assess persistent symptoms. A chatbot cannot diagnose an anxiety disorder.
+Reference: NHS – Anxiety, fear and panic
+https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/anxiety-fear-panic/
+Medical Health Knowledge Base | Educational use only Page 11
+17. Depression
+Overview
+Depression is a mental health condition that can cause persistent low mood or loss of interest and affect thoughts,
+feelings and everyday activities.
+Possible signs and symptoms
+Possible symptoms include low mood, loss of interest, low energy, changes in sleep or appetite, difficulty concentrating,
+feelings of worthlessness or hopelessness. Symptoms and severity vary.
+Causes and risk factors
+Depression can involve a mix of biological, psychological and social factors, including stressful events, health conditions
+and family history.
+General care and prevention
+Effective support can include psychological therapies, social support and medication prescribed by a qualified
+professional. If someone may harm themselves or is in immediate danger, seek urgent local emergency or crisis support.
+Reference: WHO – Depression
+https://www.who.int/news-room/fact-sheets/detail/depression
+18. Healthy Diet and Physical Activity
+Overview
+A healthy lifestyle includes a varied, balanced diet and regular physical activity suited to a person's age, abilities and
+health.
+Possible signs and symptoms
+This is a health-promotion topic rather than a disease. Individual nutrition and activity needs vary with age, pregnancy,
+disability, medical conditions and other circumstances.
+Causes and risk factors
+Food access, work and living environments, sleep, stress, culture, income and health conditions can all influence eating
+and activity patterns.
+General care and prevention
+Choose a variety of foods, include fruits and vegetables, limit excess salt and free sugars, and be active in ways that are
+safe and sustainable. People with medical conditions or special dietary needs should seek individualized advice.
+Reference: WHO – Healthy diet; WHO – Physical activity
+https://www.who.int/news-room/fact-sheets/detail/healthy-diet ; https://www.who.int/news-room/fact-sheets/detail/physical-activity
+Medical Health Knowledge Base | Educational use only Page 12
+RAG and chatbot implementation notes
+ Extract the text from this PDF and retain the topic headings and reference URLs.
+ Chunk the extracted text with overlap. Prefer keeping each topic heading and its content together where practical.
+ Store the source name and URL as metadata for every chunk, so answers can show references.
+ Retrieve relevant chunks for each user question. Similarity scores are ranking signals, not medical confidence or proof
+of correctness.
+ If retrieved context is missing or does not support an answer, the chatbot should say it cannot find enough information in
+its knowledge base.
+ For medical safety, use a separate emergency-response layer and encourage professional assessment for concerning
+symptoms.
+Primary source directories
+MedlinePlus – All Health Topics
+https://medlineplus.gov/all_healthtopics.html
+WHO – Health Topics
+https://www.who.int/health-topics
+WHO India – Health Topics
+https://www.who.int/india/health-topics/
+NHS – Health A to Z
+https://www.nhs.uk/conditions/
