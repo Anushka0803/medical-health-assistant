@@ -16,3 +16,7 @@ faiss-cpu
 pypdf
 requests
 beautifulsoup4
+PyMuPDF==2.2
+pytesseract==0.3.13
+Pillow==13.0.0
+reportlab==5.1.3
