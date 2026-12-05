@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Medical Report Analyzer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f8f8;
+            margin: 0;
+            padding: 30px;
+        }
+        .container {
+            max-width: 700px;
+            margin: 50px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 15px #0001;
+        }
+        h1 {
+            color: #087f83;
+        }
+        p {
+            color: #555;
+        }
+        input {
+            margin: 20px;
+        }
+        button {
+            background: #087f83;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Medical Report Analyzer</h1>
+        <p>Upload your medical report to analyze it.</p>
+
+        <form action="/upload-report" method="POST" enctype="multipart/form-data">
+
+    <input type="file" name="report" accept=".pdf,.png,.jpg,.jpeg" required>
+
+    <br>
+
+    <button type="submit">Upload Report</button>
+
+</form>
+
+        <br>
+
+        <button>Analyze Report</button>
+    </div>
+</body>
+</html>
+@app.route("/upload-report", methods=["POST"])
+def upload_report():
+    if "report" not in request.files:
+        return "No file selected"
+
+    file = request.files["report"]
+
+    if file.filename == "":
+        return "No file selected"
+
+    file.save(os.path.join(app.config["UPLOAD_FOLDER"], file.filename))
+
+    return "Report uploaded successfully!"
