@@ -2,8 +2,23 @@ venv/
 __pycache__/
 *.pyc
 .env
+
+# Environment variables
+.env.*
+!.env.example
+
+# Editor settings
 .vscode/
+
+# Uploaded files
+uploads/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Database files
 *.db
 *.sqlite
 *.sqlite3
 instance/
+
