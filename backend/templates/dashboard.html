@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | HealthCare AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            margin: 0;
+            background: #f4fafa;
+            color: #244444;
+        }
+
+        header {
+            background: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            color: #078b83;
+            margin: 0;
+            font-size: 25px;
+        }
+
+        .header-buttons {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .profile, .logout {
+            color: white;
+            padding: 11px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .profile {
+            background: #55a99e;
+        }
+
+        .profile:hover {
+            background: #438f85;
+        }
+
+        .logout {
+            background: #078b83;
+        }
+
+        .logout:hover {
+            background: #056d67;
+        }
+
+        .container {
+            padding: 45px 7%;
+            max-width: 1450px;
+            margin: auto;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #e0f7f4, #f4fafa);
+            padding: 35px;
+            border-radius: 16px;
+            margin-bottom: 35px;
+        }
+
+        .welcome h1 {
+            color: #087f78;
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            color: #607777;
+            font-size: 16px;
+        }
+
+        .section-title {
+            color: #315454;
+            margin-bottom: 22px;
+            font-size: 23px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-decoration: none;
+            border: 1px solid #e8f1ef;
+            transition: 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0,100,90,0.10);
+            border-color: #b7e6df;
+        }
+
+        .card h3 {
+            color: #078b83;
+            font-size: 19px;
+            margin-bottom: 13px;
+        }
+
+        .card p {
+            color: #718888;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #718888;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            .container {
+                padding: 30px 5%;
+            }
+
+            .welcome {
+                padding: 25px;
+            }
+
+            .welcome h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>💚 HealthCare AI</h2>
+
+    <div class="header-buttons">
+        <a href="{{ url_for('profile') }}" class="profile">
+            👤 My Profile
+        </a>
+
+        <a href="{{ url_for('logout') }}" class="logout">
+            Logout
+        </a>
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+
+        <h1>
+            Welcome, {{ session.get('user_name', 'User') }}! 👋
+        </h1>
+
+        <p>
+            Your personal healthcare dashboard.
+            Manage your health services in one place.
+        </p>
+
+    </div>
+
+    <h2 class="section-title">Your Health Services</h2>
+
+    <div class="cards">
+
+        <a href="/report-analyzer" class="card">
+            <h3>📄 Medical Report Analyzer</h3>
+            <p>Upload medical reports and extract report information.</p>
+        </a>
+
+        <a href="/chatbot" class="card">
+            <h3>🤖 AI Health Chatbot</h3>
+            <p>Get helpful information through your AI health assistant.</p>
+        </a>
+
+        <a href="/medicine-reminder" class="card">
+            <h3>💊 Medicine Reminder</h3>
+            <p>Organize your medicine schedules and reminders.</p>
+        </a>
+
+        <a href="/appointments" class="card">
+            <h3>📅 Appointment Management</h3>
+            <p>Keep track of your healthcare appointments.</p>
+        </a>
+
+        <a href="/patient-history" class="card">
+            <h3>📋 Patient History</h3>
+            <p>View and organize patient health information.</p>
+        </a>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 HealthCare AI | All Rights Reserved
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Appointment Management</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f8f8;
+            margin: 0;
+        }
+
+        .container {
+            width: 60%;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #008080;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+
+        input, textarea {
+            width: 95%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #008080;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        a {
+            color: #008080;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Appointment Management</h1>
+
+    <p style="text-align:center;">
+        Schedule your doctor appointments
+    </p>
+
+    <form>
+        <label>Patient Name</label>
+        <input type="text" placeholder="Enter patient name">
+
+        <label>Doctor Name</label>
+        <input type="text" placeholder="Enter doctor name">
+
+        <label>Appointment Date</label>
+        <input type="date">
+
+        <label>Appointment Time</label>
+        <input type="time">
+
+        <label>Reason for Appointment</label>
+        <textarea placeholder="Enter reason"></textarea>
+
+        <button type="button">Book Appointment</button>
+    </form>
+
+    <p><a href="/dashboard">← Back to Dashboard</a></p>
+
+</div>
+
+</body>
+</html>
