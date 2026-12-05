@@ -1,8 +1,7 @@
 from flask import Blueprint, request, jsonify, render_template
 
-from chatbot.ai_engine import get_ai_response
-from chatbot.safety import check_safety
-
+from backend.chatbot.ai_engine import get_ai_response
+from backend.chatbot.safety import check_safety
 
 # Create Blueprint FIRST
 chatbot_bp = Blueprint("chatbot", __name__)
