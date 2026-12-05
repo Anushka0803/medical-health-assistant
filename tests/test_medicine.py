@@ -1,4 +1,8 @@
 
+import pytest
+
+from database.db import Base, engine, SessionLocal
+from database.models import Patient
 from backend.services.medicine.medicine_service import (
     add_medicine,
     get_medicines,
@@ -6,71 +10,54 @@ from backend.services.medicine.medicine_service import (
     delete_medicine
 )
 
-# Test 1: Add medicine
-print("\nTEST 1: ADD MEDICINE")
 
-medicine = add_medicine(
-    patient_id=101,
-    name="Vitamin D",
-    dosage="1000 IU",
-    frequency="Once daily",
-    start_date="2026-12-03",
-    end_date="2027-01-03"
-)
+@pytest.fixture
+def patient():
+    Base.metadata.create_all(bind=engine)
 
-print(medicine)
+    with SessionLocal() as session:
+        existing = session.get(Patient, 101)
 
+        if existing is None:
+            existing = Patient(patient_id=101, name="Test Patient")
+            session.add(existing)
+            session.commit()
 
-# Test 2: Add another medicine
-print("\nTEST 2: ADD ANOTHER MEDICINE")
+    yield 101
 
-add_medicine(
-    101,
-    "Paracetamol",
-    "500 mg",
-    "Twice daily"
-)
-
-print(get_medicines(101))
+    with SessionLocal() as session:
+        session.query(Patient).filter_by(patient_id=101).delete()
+        session.commit()
 
 
-# Test 3: Update medicine
-print("\nTEST 3: UPDATE MEDICINE")
-
-updated = update_medicine(
-    101,
-    1,
-    {"dosage": "2000 IU"}
-)
-
-print(updated)
+def test_add_medicine(patient):
+    medicine = add_medicine(
+        patient, "Vitamin D", "1000 IU", "Once daily",
+        "2026-12-03", "2027-01-03"
+    )
+    assert medicine["name"] == "Vitamin D"
 
 
-# Test 4: Retrieve medicines
-print("\nTEST 4: GET ALL MEDICINES")
-
-print(get_medicines(101))
-
-
-# Test 5: Delete medicine
-print("\nTEST 5: DELETE MEDICINE")
-
-print(delete_medicine(101, 2))
+def test_get_medicines(patient):
+    add_medicine(patient, "Vitamin D", "1000 IU", "Once daily")
+    medicines = get_medicines(patient)
+    assert len(medicines) >= 1
 
 
-# Test 6: Check remaining medicines
-print("\nTEST 6: CHECK REMAINING MEDICINES")
-
-print(get_medicines(101))
-
-
-# Test 7: Check invalid medicine
-print("\nTEST 7: VALIDATION")
-
-try:
-    add_medicine(101, "", "500 mg", "Once daily")
-except ValueError as error:
-    print("Invalid medicine caught:", error)
+def test_update_medicine(patient):
+    medicine = add_medicine(patient, "Vitamin D", "1000 IU", "Once daily")
+    updated = update_medicine(
+        patient, medicine["medicine_id"], {"dosage": "2000 IU"}
+    )
+    assert updated["dosage"] == "2000 IU"
 
 
-print("\nALL MEDICINE TESTS COMPLETED")
+def test_delete_medicine(patient):
+    medicine = add_medicine(patient, "Vitamin D", "1000 IU", "Once daily")
+    result = delete_medicine(patient, medicine["medicine_id"])
+    assert result
+
+
+def test_invalid_medicine(patient):
+    with pytest.raises(ValueError):
+        add_medicine(patient, "", "500 mg", "Once daily")

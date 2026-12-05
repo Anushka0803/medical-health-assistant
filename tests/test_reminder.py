@@ -1,4 +1,9 @@
 
+import pytest
+
+from database.db import Base, engine, SessionLocal
+from database.models import Patient, Medicine
+from backend.services.medicine.medicine_service import add_medicine
 from backend.services.medicine.reminder_service import (
     schedule_reminder,
     get_reminders,
@@ -6,69 +11,90 @@ from backend.services.medicine.reminder_service import (
     delete_reminder
 )
 
-# Test 1: Schedule a reminder
-print("\nTEST 1: SCHEDULE REMINDER")
 
-reminder = schedule_reminder(
-    patient_id=101,
-    medicine_id=1,
-    medicine_name="Vitamin D",
-    reminder_date="2026-12-04",
-    reminder_time="09:00"
-)
+@pytest.fixture
+def patient_and_medicines():
+    Base.metadata.create_all(bind=engine)
 
-print(reminder)
+    with SessionLocal() as session:
+        existing = session.get(Patient, 101)
 
+        if existing is None:
+            existing = Patient(patient_id=101, name="Test Patient")
+            session.add(existing)
+            session.commit()
 
-# Test 2: Schedule another reminder
-print("\nTEST 2: ADD ANOTHER REMINDER")
+    medicine1 = add_medicine(
+        101, "Vitamin D", "1000 IU", "Once daily"
+    )
+    medicine2 = add_medicine(
+        101, "Paracetamol", "500 mg", "Twice daily"
+    )
 
-schedule_reminder(
-    101, 2, "Paracetamol", "2026-12-04", "14:00"
-)
+    yield 101, medicine1["medicine_id"], medicine2["medicine_id"]
 
-print(get_reminders(101))
-
-
-# Test 3: Mark reminder as taken
-print("\nTEST 3: UPDATE STATUS")
-
-updated = update_reminder_status(101, 1, "taken")
-print(updated)
+    with SessionLocal() as session:
+        session.query(Patient).filter_by(patient_id=101).delete()
+        session.commit()
 
 
-# Test 4: Mark another reminder as missed
-print("\nTEST 4: MARK AS MISSED")
+def test_schedule_reminder(patient_and_medicines):
+    patient_id, medicine1, medicine2 = patient_and_medicines
 
-updated = update_reminder_status(101, 2, "missed")
-print(updated)
-
-
-# Test 5: Retrieve all reminders
-print("\nTEST 5: GET ALL REMINDERS")
-
-print(get_reminders(101))
+    reminder = schedule_reminder(
+        patient_id, medicine1, "Vitamin D",
+        "2026-12-04", "09:00"
+    )
+    assert reminder is not None
 
 
-# Test 6: Delete a reminder
-print("\nTEST 6: DELETE REMINDER")
+def test_get_reminders(patient_and_medicines):
+    patient_id, medicine1, _ = patient_and_medicines
 
-print(delete_reminder(101, 2))
-
-
-# Test 7: Check remaining reminders
-print("\nTEST 7: FINAL REMINDERS")
-
-print(get_reminders(101))
+    schedule_reminder(
+        patient_id, medicine1, "Vitamin D",
+        "2026-12-04", "09:00"
+    )
+    assert len(get_reminders(patient_id)) >= 1
 
 
-# Test 8: Invalid status
-print("\nTEST 8: VALIDATION")
+def test_update_reminder(patient_and_medicines):
+    patient_id, medicine1, _ = patient_and_medicines
 
-try:
-    update_reminder_status(101, 1, "completed")
-except ValueError as error:
-    print("Invalid status caught:", error)
+    reminder = schedule_reminder(
+        patient_id, medicine1, "Vitamin D",
+        "2026-12-04", "09:00"
+    )
+
+    updated = update_reminder_status(
+        patient_id, reminder["reminder_id"], "taken"
+    )
+    assert updated is not None
 
 
-print("\nALL REMINDER TESTS COMPLETED")
+def test_delete_reminder(patient_and_medicines):
+    patient_id, medicine1, _ = patient_and_medicines
+
+    reminder = schedule_reminder(
+        patient_id, medicine1, "Vitamin D",
+        "2026-12-04", "09:00"
+    )
+
+    result = delete_reminder(
+        patient_id, reminder["reminder_id"]
+    )
+    assert result
+
+
+def test_invalid_reminder_status(patient_and_medicines):
+    patient_id, medicine1, _ = patient_and_medicines
+
+    reminder = schedule_reminder(
+        patient_id, medicine1, "Vitamin D",
+        "2026-12-04", "09:00"
+    )
+
+    with pytest.raises(ValueError):
+        update_reminder_status(
+            patient_id, reminder["reminder_id"], "completed"
+        )
