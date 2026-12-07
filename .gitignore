@@ -21,4 +21,5 @@ uploads/
 *.sqlite
 *.sqlite3
 instance/
+ai-models/
 

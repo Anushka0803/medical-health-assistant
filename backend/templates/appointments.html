@@ -1,26 +1,36 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Appointment Management</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Appointment Management | HealthCare AI</title>
 
     <style>
-        body {
+        * {
+            box-sizing: border-box;
             font-family: Arial, sans-serif;
+        }
+
+        body {
             background: #f0f8f8;
             margin: 0;
+            padding: 20px;
         }
 
         .container {
-            width: 60%;
-            margin: 50px auto;
+            width: 70%;
+            max-width: 850px;
+            margin: 35px auto;
             background: white;
             padding: 30px;
             border-radius: 15px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
 
-        h1 {
+        h1, h2 {
             color: #008080;
             text-align: center;
         }
@@ -28,18 +38,24 @@
         label {
             display: block;
             margin-top: 15px;
+            font-weight: bold;
         }
 
         input, textarea {
-            width: 95%;
+            width: 100%;
             padding: 12px;
             margin-top: 8px;
             border: 1px solid #ccc;
             border-radius: 8px;
         }
 
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
         button {
-            margin-top: 20px;
+            margin-top: 18px;
             padding: 12px 20px;
             background: #008080;
             color: white;
@@ -48,14 +64,55 @@
             cursor: pointer;
         }
 
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .cancel-btn {
+            background: #c0392b;
+            margin-left: 8px;
+        }
+
+        .appointment-card {
+            background: #f0f8f8;
+            padding: 18px;
+            margin-top: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #008080;
+        }
+
+        .appointment-card p {
+            margin: 8px 0;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
         a {
             color: #008080;
             text-decoration: none;
         }
+
+        hr {
+            margin-top: 30px;
+            border: 0;
+            border-top: 1px solid #ddd;
+        }
+
+        @media(max-width: 700px) {
+            .container {
+                width: 95%;
+                padding: 20px;
+            }
+        }
     </style>
 </head>
 
-<body>
+<body data-patient-id="{{ patient_id }}">
 
 <div class="container">
 
@@ -65,28 +122,330 @@
         Schedule your doctor appointments
     </p>
 
-    <form>
-        <label>Patient Name</label>
-        <input type="text" placeholder="Enter patient name">
+    <form id="appointmentForm">
 
         <label>Doctor Name</label>
-        <input type="text" placeholder="Enter doctor name">
+        <input
+            type="text"
+            id="doctorName"
+            placeholder="Enter doctor name"
+            required
+        >
 
         <label>Appointment Date</label>
-        <input type="date">
+        <input
+            type="date"
+            id="appointmentDate"
+            required
+        >
 
         <label>Appointment Time</label>
-        <input type="time">
+        <input
+            type="time"
+            id="appointmentTime"
+            required
+        >
 
         <label>Reason for Appointment</label>
-        <textarea placeholder="Enter reason"></textarea>
+        <textarea
+            id="reason"
+            placeholder="Enter reason for appointment"
+        ></textarea>
 
-        <button type="button">Book Appointment</button>
+        <button type="submit" id="bookButton">
+            Book Appointment
+        </button>
+
     </form>
 
-    <p><a href="/dashboard">← Back to Dashboard</a></p>
+    <p id="message"></p>
+
+    <hr>
+
+    <h2>My Appointments</h2>
+
+    <div id="appointmentList">
+        Loading appointments...
+    </div>
+
+    <p style="margin-top:25px;">
+        <a href="/dashboard">← Back to Dashboard</a>
+    </p>
 
 </div>
+
+<script>
+
+    const patientId = Number(
+        document.body.dataset.patientId
+    );
+
+    const form = document.getElementById("appointmentForm");
+    const message = document.getElementById("message");
+    const appointmentList = document.getElementById("appointmentList");
+    const bookButton = document.getElementById("bookButton");
+
+    async function readResponse(response) {
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.error || data.message || "Something went wrong."
+            );
+        }
+
+        return data;
+    }
+
+
+    // Load all appointments
+    async function loadAppointments() {
+
+        try {
+
+            const response = await fetch(
+                `/api/patients/${patientId}/appointments`
+            );
+
+            const data = await readResponse(response);
+
+            const appointments = data.appointments || [];
+
+            appointmentList.innerHTML = "";
+
+            if (appointments.length === 0) {
+                appointmentList.textContent =
+                    "No appointments booked yet.";
+                return;
+            }
+
+            appointments.forEach(appointment => {
+
+                const card = document.createElement("div");
+                card.className = "appointment-card";
+
+                const doctor = document.createElement("h3");
+                doctor.textContent =
+                    "Dr. " + appointment.doctor_name;
+
+                const date = document.createElement("p");
+                date.textContent =
+                    "Date: " + appointment.appointment_date;
+
+                const time = document.createElement("p");
+                time.textContent =
+                    "Time: " + appointment.appointment_time;
+
+                const reason = document.createElement("p");
+                reason.textContent =
+                    "Reason: " + (appointment.reason || "Not specified");
+
+                const status = document.createElement("p");
+                status.textContent =
+                    "Status: " + appointment.status;
+
+                card.append(doctor, date, time, reason, status);
+
+                if (appointment.status !== "cancelled") {
+
+                    const editButton = document.createElement("button");
+                    editButton.textContent = "Update";
+                    editButton.addEventListener("click", () => {
+                        editAppointment(appointment);
+                    });
+
+                    const cancelButton = document.createElement("button");
+                    cancelButton.textContent = "Cancel";
+                    cancelButton.className = "cancel-btn";
+                    cancelButton.addEventListener("click", () => {
+                        cancelAppointment(appointment.appointment_id);
+                    });
+
+                    card.append(editButton, cancelButton);
+                }
+
+                appointmentList.appendChild(card);
+
+            });
+
+        } catch (error) {
+
+            appointmentList.textContent = error.message;
+
+        }
+    }
+
+
+    // Book appointment
+    form.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        bookButton.disabled = true;
+
+        message.style.color = "#008080";
+        message.textContent = "Booking appointment...";
+
+        const doctorName =
+            document.getElementById("doctorName").value.trim();
+
+        const appointmentDate =
+            document.getElementById("appointmentDate").value;
+
+        const appointmentTime =
+            document.getElementById("appointmentTime").value;
+
+        const reason =
+            document.getElementById("reason").value.trim();
+
+        try {
+
+            const response = await fetch(
+                `/api/patients/${patientId}/appointments`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        doctor_name: doctorName,
+                        appointment_date: appointmentDate,
+                        appointment_time: appointmentTime,
+                        reason: reason
+                    })
+                }
+            );
+
+            await readResponse(response);
+
+            message.style.color = "green";
+            message.textContent =
+                "Appointment booked successfully!";
+
+            form.reset();
+
+            await loadAppointments();
+
+        } catch (error) {
+
+            message.style.color = "red";
+            message.textContent = error.message;
+
+        } finally {
+
+            bookButton.disabled = false;
+
+        }
+
+    });
+
+
+    // Update appointment
+    async function editAppointment(appointment) {
+
+        const doctorName = prompt(
+            "Enter doctor name:",
+            appointment.doctor_name
+        );
+
+        if (doctorName === null) return;
+
+        const appointmentDate = prompt(
+            "Enter appointment date (YYYY-MM-DD):",
+            appointment.appointment_date
+        );
+
+        if (appointmentDate === null) return;
+
+        const appointmentTime = prompt(
+            "Enter appointment time (HH:MM):",
+            appointment.appointment_time
+        );
+
+        if (appointmentTime === null) return;
+
+        const reason = prompt(
+            "Enter reason:",
+            appointment.reason || ""
+        );
+
+        if (reason === null) return;
+
+        try {
+
+            const response = await fetch(
+                `/api/patients/${patientId}/appointments/${appointment.appointment_id}`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        doctor_name: doctorName.trim(),
+                        appointment_date: appointmentDate.trim(),
+                        appointment_time: appointmentTime.trim(),
+                        reason: reason.trim()
+                    })
+                }
+            );
+
+            const data = await readResponse(response);
+
+            message.style.color = "green";
+            message.textContent =
+                data.message || "Appointment updated successfully.";
+
+            await loadAppointments();
+
+        } catch (error) {
+
+            message.style.color = "red";
+            message.textContent = error.message;
+
+        }
+    }
+
+
+    // Cancel appointment
+    async function cancelAppointment(appointmentId) {
+
+        const confirmed = confirm(
+            "Are you sure you want to cancel this appointment?"
+        );
+
+        if (!confirmed) return;
+
+        try {
+
+            const response = await fetch(
+                `/api/patients/${patientId}/appointments/${appointmentId}`,
+                {
+                    method: "DELETE"
+                }
+            );
+
+            const data = await readResponse(response);
+
+            message.style.color = "green";
+            message.textContent =
+                data.message || "Appointment cancelled successfully.";
+
+            await loadAppointments();
+
+        } catch (error) {
+
+            message.style.color = "red";
+            message.textContent = error.message;
+
+        }
+    }
+
+
+    // Load appointments when page opens
+    loadAppointments();
+
+</script>
 
 </body>
 </html>

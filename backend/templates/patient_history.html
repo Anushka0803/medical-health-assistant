@@ -1,74 +1,433 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Patient History</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient History | HealthCare AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
     <style>
-        body {
+        * {
+            box-sizing: border-box;
             font-family: Arial, sans-serif;
-            background: #f4fafa;
+        }
+
+        body {
             margin: 0;
-            padding: 30px;
+            padding: 25px;
+            background: #f4fafa;
+            color: #263238;
         }
 
         .container {
-            max-width: 900px;
+            max-width: 950px;
             margin: auto;
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
         }
 
         h1 {
             color: #087f8c;
+            text-align: center;
         }
 
-        table {
+        .section {
+            background: white;
+            padding: 22px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+        }
+
+        h2 {
+            color: #087f8c;
+            margin-top: 0;
+        }
+
+        input, select {
             width: 100%;
-            border-collapse: collapse;
-            margin-top: 25px;
+            padding: 11px;
+            margin: 8px 0 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
         }
 
-        th, td {
-            padding: 14px;
-            border: 1px solid #ddd;
-            text-align: left;
-        }
-
-        th {
-            background: #087f8c;
+        button {
+            background: #078b83;
             color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #066e68;
+        }
+
+        .record {
+            background: #f1f8f8;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 6px;
+        }
+
+        .message {
+            margin-top: 10px;
+            font-weight: bold;
         }
 
         a {
-            display: inline-block;
-            margin-top: 25px;
             color: #087f8c;
-            text-decoration: none;
         }
     </style>
 </head>
-<body>
+
+<body data-patient-id="{{ patient.patient_id }}">
 
 <div class="container">
-    <h1>Patient History</h1>
-    <p>View your previous medical visits and health records.</p>
 
-    <table>
-        <tr>
-            <th>Date</th>
-            <th>Doctor</th>
-            <th>Visit Reason</th>
-            <th>Notes</th>
-        </tr>
-        <tr>
-            <td colspan="4" style="text-align:center;">
-                No patient records available yet.
-            </td>
-        </tr>
-    </table>
+    <h1>Patient Medical History</h1>
+    <p style="text-align:center;">Manage your personal and medical information</p>
 
-    <a href="/dashboard">← Back to Dashboard</a>
+    <p><a href="{{ url_for('auth.dashboard') }}">← Back to Dashboard</a></p>
+
+    <!-- Personal Details -->
+    <div class="section">
+        <h2>Personal Details</h2>
+
+        <form id="personalForm">
+            <label>Full Name</label>
+            <input type="text" id="name" value="{{ patient.name or '' }}" required>
+
+            <label>Age</label>
+            <input type="number" id="age" value="{{ patient.age or '' }}" min="0" max="120" required>
+
+            <label>Blood Group</label>
+            <select id="blood_group" required>
+                <option value="">Select Blood Group</option>
+                {% for group in ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"] %}
+                    <option value="{{ group }}" {% if patient.blood_group == group %}selected{% endif %}>
+                        {{ group }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label>Contact Number</label>
+            <input type="text" id="contact" value="{{ patient.contact or '' }}" maxlength="10" required>
+
+            <button type="submit">Save Personal Details</button>
+            <div class="message" id="personalMessage"></div>
+        </form>
+    </div>
+
+    <!-- Allergies -->
+    <div class="section">
+        <h2>Allergies</h2>
+
+        <form id="allergyForm">
+            <label>Enter Allergy</label>
+            <input type="text" id="allergy" placeholder="Example: Dust allergy" required>
+            <button type="submit">Add Allergy</button>
+            <div class="message" id="allergyMessage"></div>
+        </form>
+
+        <h3>Saved Allergies</h3>
+        <div id="allergyList">
+            {% for item in patient.allergies or [] %}
+                <div class="record">{{ item }}</div>
+            {% else %}
+                <p>No allergies added yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Medical Conditions -->
+    <div class="section">
+        <h2>Medical Conditions</h2>
+
+        <form id="conditionForm">
+            <label>Enter Medical Condition</label>
+            <input type="text" id="condition" placeholder="Example: Asthma" required>
+            <button type="submit">Add Condition</button>
+            <div class="message" id="conditionMessage"></div>
+        </form>
+
+        <h3>Saved Conditions</h3>
+        <div id="conditionList">
+            {% for item in patient.medical_conditions or [] %}
+                <div class="record">{{ item }}</div>
+            {% else %}
+                <p>No medical conditions added yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Medications -->
+    <div class="section">
+        <h2>Medications</h2>
+
+        <form id="medicationForm">
+            <label>Medicine Name</label>
+            <input type="text" id="medicineName" placeholder="Example: Paracetamol" required>
+
+            <label>Dosage</label>
+            <input type="text" id="dosage" placeholder="Example: 500 mg" required>
+
+            <label>Frequency</label>
+            <input type="text" id="frequency" placeholder="Example: Twice a day" required>
+
+            <button type="submit">Add Medication</button>
+            <div class="message" id="medicationMessage"></div>
+        </form>
+
+        <h3>Saved Medications</h3>
+        <div id="medicationList">
+            {% for item in patient.medications or [] %}
+                <div class="record">
+                    <strong>{{ item.name }}</strong><br>
+                    Dosage: {{ item.dosage }}<br>
+                    Frequency: {{ item.frequency }}
+                </div>
+            {% else %}
+                <p>No medications added yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Previous Surgeries -->
+    <div class="section">
+        <h2>Previous Surgeries</h2>
+
+        <form id="surgeryForm">
+            <label>Surgery Name</label>
+            <input type="text" id="surgeryName" placeholder="Surgery name" required>
+
+            <label>Surgery Date</label>
+            <input type="date" id="surgeryDate" required>
+
+            <button type="submit">Add Surgery</button>
+            <div class="message" id="surgeryMessage"></div>
+        </form>
+
+        <h3>Saved Surgeries</h3>
+        <div id="surgeryList">
+            {% for item in patient.previous_surgeries or [] %}
+                <div class="record">
+                    {{ item.name }} - {{ item.date }}
+                </div>
+            {% else %}
+                <p>No previous surgeries added yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Medical History -->
+    <div class="section">
+        <h2>Other Medical History</h2>
+
+        <form id="historyForm">
+            <label>Enter Medical History</label>
+            <input type="text" id="medicalHistory" placeholder="Enter medical history" required>
+
+            <button type="submit">Add Medical History</button>
+            <div class="message" id="historyMessage"></div>
+        </form>
+
+        <h3>Saved Medical History</h3>
+        <div id="historyList">
+            {% for item in patient.medical_history or [] %}
+                <div class="record">{{ item }}</div>
+            {% else %}
+                <p>No medical history added yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+
 </div>
+
+<script>
+const patientId = document.body.dataset.patientId;
+
+async function sendRequest(url, method, data) {
+    const response = await fetch(url, {
+        method: method,
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(result.error || result.message || "Something went wrong.");
+    }
+
+    return result;
+}
+
+function showMessage(elementId, message, success = true) {
+    const element = document.getElementById(elementId);
+    element.textContent = message;
+    element.style.color = success ? "green" : "red";
+}
+
+// Personal Details
+document.getElementById("personalForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    try {
+        await sendRequest(`/api/patients/${patientId}`, "POST", {
+            name: document.getElementById("name").value.trim(),
+            age: document.getElementById("age").value,
+            blood_group: document.getElementById("blood_group").value,
+            contact: document.getElementById("contact").value.trim()
+        });
+
+        showMessage("personalMessage", "Personal details saved successfully!");
+    } catch (error) {
+        showMessage("personalMessage", error.message, false);
+    }
+});
+
+// Allergies
+document.getElementById("allergyForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const allergy = document.getElementById("allergy").value.trim();
+
+    try {
+        const result = await sendRequest(
+            `/api/patients/${patientId}/allergies`,
+            "POST",
+            { allergies: [allergy] }
+        );
+
+        showMessage("allergyMessage", "Allergy added successfully!");
+        document.getElementById("allergy").value = "";
+        updateList("allergyList", result.allergies, false);
+    } catch (error) {
+        showMessage("allergyMessage", error.message, false);
+    }
+});
+
+// Medical Conditions
+document.getElementById("conditionForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const condition = document.getElementById("condition").value.trim();
+
+    try {
+        const result = await sendRequest(
+            `/api/patients/${patientId}/conditions`,
+            "POST",
+            { conditions: [condition] }
+        );
+
+        showMessage("conditionMessage", "Medical condition added successfully!");
+        document.getElementById("condition").value = "";
+        updateList("conditionList", result.medical_conditions, false);
+    } catch (error) {
+        showMessage("conditionMessage", error.message, false);
+    }
+});
+
+// Medications
+document.getElementById("medicationForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const medication = {
+        name: document.getElementById("medicineName").value.trim(),
+        dosage: document.getElementById("dosage").value.trim(),
+        frequency: document.getElementById("frequency").value.trim()
+    };
+
+    try {
+        const result = await sendRequest(
+            `/api/patients/${patientId}/medications`,
+            "POST",
+            { medications: [medication] }
+        );
+
+        showMessage("medicationMessage", "Medication added successfully!");
+        document.getElementById("medicationForm").reset();
+        updateList("medicationList", result.patient.medications, true);
+    } catch (error) {
+        showMessage("medicationMessage", error.message, false);
+    }
+});
+
+// Previous Surgeries
+document.getElementById("surgeryForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const surgery = {
+        name: document.getElementById("surgeryName").value.trim(),
+        date: document.getElementById("surgeryDate").value
+    };
+
+    try {
+        const result = await sendRequest(
+            `/api/patients/${patientId}/surgeries`,
+            "POST",
+            { surgeries: [surgery] }
+        );
+
+        showMessage("surgeryMessage", "Surgery added successfully!");
+        document.getElementById("surgeryForm").reset();
+        updateList("surgeryList", result.previous_surgeries, true);
+    } catch (error) {
+        showMessage("surgeryMessage", error.message, false);
+    }
+});
+
+// Other Medical History
+document.getElementById("historyForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const history = document.getElementById("medicalHistory").value.trim();
+
+    try {
+        const result = await sendRequest(
+            `/api/patients/${patientId}/medical-history`,
+            "POST",
+            { history: [history] }
+        );
+
+        showMessage("historyMessage", "Medical history added successfully!");
+        document.getElementById("medicalHistory").value = "";
+        updateList("historyList", result.medical_history, false);
+    } catch (error) {
+        showMessage("historyMessage", error.message, false);
+    }
+});
+
+// Safely update displayed records
+function updateList(elementId, items, isObject) {
+    const list = document.getElementById(elementId);
+    list.replaceChildren();
+
+    if (!items || items.length === 0) {
+        list.textContent = "No records added yet.";
+        return;
+    }
+
+    items.forEach(item => {
+        const record = document.createElement("div");
+        record.className = "record";
+
+        if (isObject && typeof item === "object") {
+            record.textContent =
+                `${item.name} | Dosage: ${item.dosage || item.date || ""} | Frequency: ${item.frequency || ""}`;
+        } else {
+            record.textContent = item;
+        }
+
+        list.appendChild(record);
+    });
+}
+</script>
 
 </body>
 </html>
