@@ -144,6 +144,8 @@ def update_history_field(patient_id, field, value):
 
 
 def add_allergies(patient_id, allergies):
+    validate_patient_id(patient_id)
+
     if not isinstance(allergies, list) or not allergies:
         raise ValueError("Please provide at least one allergy.")
 
@@ -175,6 +177,8 @@ def add_allergies(patient_id, allergies):
 
 
 def add_medical_conditions(patient_id, conditions):
+    validate_patient_id(patient_id)
+
     if not isinstance(conditions, list) or not conditions:
         raise ValueError("Please provide at least one medical condition.")
 
@@ -205,7 +209,54 @@ def add_medical_conditions(patient_id, conditions):
             raise
 
 
+def add_medications(patient_id, medications):
+    validate_patient_id(patient_id)
+
+    if not isinstance(medications, list) or not medications:
+        raise ValueError("Please provide at least one medication.")
+
+    for medicine in medications:
+        if not isinstance(medicine, dict):
+            raise ValueError("Each medication must be a dictionary.")
+
+        for field in ["name", "dosage", "frequency"]:
+            value = medicine.get(field)
+
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"Medication {field} cannot be empty.")
+
+    with SessionLocal() as session:
+        try:
+            create_patient_record(patient_id, session)
+
+            entry = session.query(PatientHistory).filter_by(
+                patient_id=patient_id,
+                field="medications"
+            ).first()
+
+            entry.value = entry.value + [
+                {
+                    "name": medicine["name"].strip(),
+                    "dosage": medicine["dosage"].strip(),
+                    "frequency": medicine["frequency"].strip()
+                }
+                for medicine in medications
+            ]
+
+            session.commit()
+
+            return patient_to_dict(
+                session.get(Patient, patient_id), session
+            )
+
+        except Exception:
+            session.rollback()
+            raise
+
+
 def add_previous_surgeries(patient_id, surgeries):
+    validate_patient_id(patient_id)
+
     if not isinstance(surgeries, list) or not surgeries:
         raise ValueError("Please provide surgery details.")
 
@@ -247,6 +298,8 @@ def add_previous_surgeries(patient_id, surgeries):
 
 
 def add_medical_history(patient_id, history):
+    validate_patient_id(patient_id)
+
     if not isinstance(history, list) or not history:
         raise ValueError("Please provide medical history.")
 

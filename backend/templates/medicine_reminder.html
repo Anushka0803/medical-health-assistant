@@ -1,27 +1,34 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Medicine Reminder</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Reminder | HealthCare AI</title>
 
     <style>
-        body {
+        * {
+            box-sizing: border-box;
             font-family: Arial, sans-serif;
+        }
+
+        body {
             background: #f0f8f8;
             margin: 0;
-            padding: 0;
+            padding: 20px;
         }
 
         .container {
             width: 60%;
-            margin: 50px auto;
+            max-width: 750px;
+            margin: 35px auto;
             background: white;
             padding: 30px;
             border-radius: 15px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
 
-        h1 {
+        h1, h2 {
             color: #008080;
             text-align: center;
         }
@@ -29,10 +36,11 @@
         label {
             display: block;
             margin-top: 15px;
+            font-weight: bold;
         }
 
         input {
-            width: 95%;
+            width: 100%;
             padding: 12px;
             margin-top: 8px;
             border: 1px solid #ccc;
@@ -49,14 +57,39 @@
             cursor: pointer;
         }
 
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #message {
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .reminder-card {
+            background: #f0f8f8;
+            padding: 15px;
+            margin-top: 12px;
+            border-radius: 8px;
+        }
+
         a {
             color: #008080;
             text-decoration: none;
         }
+
+        @media(max-width: 700px) {
+            .container {
+                width: 95%;
+                padding: 20px;
+            }
+        }
     </style>
 </head>
 
-<body>
+<body data-patient-id="{{ patient_id }}">
 
 <div class="container">
 
@@ -66,23 +99,214 @@
         Manage your medicine schedule
     </p>
 
-    <form>
+    <form id="medicineForm">
+
         <label>Medicine Name</label>
-        <input type="text" placeholder="Enter medicine name">
+        <input type="text" id="medicineName"
+               placeholder="Enter medicine name" required>
 
         <label>Dosage</label>
-        <input type="text" placeholder="Example: 1 tablet">
+        <input type="text" id="dosage"
+               placeholder="Example: 1 tablet" required>
+
+        <label>Frequency</label>
+        <input type="text" id="frequency"
+               placeholder="Example: Once daily" required>
+
+        <label>Start Date</label>
+        <input type="date" id="startDate">
+
+        <label>End Date (Optional)</label>
+        <input type="date" id="endDate">
+
+        <label>Reminder Date</label>
+        <input type="date" id="reminderDate" required>
 
         <label>Medicine Time</label>
-        <input type="time">
+        <input type="time" id="reminderTime" required>
 
-        <button type="button">Add Reminder</button>
+        <button type="submit" id="submitButton">
+            Add Reminder
+        </button>
+
     </form>
 
-    <p><a href="/dashboard">← Back to Dashboard</a></p>
+    <p id="message"></p>
+
+    <hr style="margin-top:30px; border:0; border-top:1px solid #ddd;">
+
+    <h2>My Reminders</h2>
+
+    <div id="reminderList">
+        Loading reminders...
+    </div>
+
+    <p style="margin-top:25px;">
+        <a href="/dashboard">← Back to Dashboard</a>
+    </p>
 
 </div>
 
+<script>
+    const patientId = Number(document.body.dataset.patientId);
+
+    const form = document.getElementById("medicineForm");
+    const message = document.getElementById("message");
+    const reminderList = document.getElementById("reminderList");
+    const submitButton = document.getElementById("submitButton");
+
+    // Reuse saved medicine ID if reminder creation needs retry
+    let savedMedicineId = null;
+
+    async function readResponse(response) {
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.error || data.message || "Something went wrong."
+            );
+        }
+
+        return data;
+    }
+
+    async function loadReminders() {
+        try {
+            const response = await fetch(
+                `/api/patients/${patientId}/reminders`
+            );
+
+            const data = await readResponse(response);
+
+            const reminders = data.reminders || [];
+
+            reminderList.innerHTML = "";
+
+            if (reminders.length === 0) {
+                reminderList.textContent = "No reminders added yet.";
+                return;
+            }
+
+            reminders.forEach(reminder => {
+                const card = document.createElement("div");
+                card.className = "reminder-card";
+
+                const name = document.createElement("strong");
+                name.textContent = reminder.medicine_name || "Medicine";
+
+                const details = document.createElement("p");
+                details.textContent =
+                    "Date: " + (reminder.reminder_date || "") +
+                    " | Time: " + (reminder.reminder_time || "");
+
+                const status = document.createElement("p");
+                status.textContent =
+                    "Status: " + (reminder.status || "Pending");
+
+                card.append(name, details, status);
+                reminderList.appendChild(card);
+            });
+
+        } catch (error) {
+            reminderList.textContent = error.message;
+        }
+    }
+
+    form.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        submitButton.disabled = true;
+
+        message.style.color = "#008080";
+        message.textContent = "Saving medicine and reminder...";
+
+        const name = document.getElementById("medicineName").value.trim();
+        const dosage = document.getElementById("dosage").value.trim();
+        const frequency = document.getElementById("frequency").value.trim();
+        const startDate = document.getElementById("startDate").value;
+        const endDate = document.getElementById("endDate").value;
+        const reminderDate = document.getElementById("reminderDate").value;
+        const reminderTime = document.getElementById("reminderTime").value;
+
+        try {
+
+            // Step 1: Save medicine
+            if (!savedMedicineId) {
+
+                const medicineResponse = await fetch(
+                    `/api/patients/${patientId}/medicines`,
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            name: name,
+                            dosage: dosage,
+                            frequency: frequency,
+                            start_date: startDate || null,
+                            end_date: endDate || null
+                        })
+                    }
+                );
+
+                const medicineData = await readResponse(medicineResponse);
+
+                if (!medicineData.medicine ||
+                    !medicineData.medicine.medicine_id) {
+                    throw new Error(
+                        "Medicine ID was not returned by the backend."
+                    );
+                }
+
+                savedMedicineId = medicineData.medicine.medicine_id;
+            }
+
+            // Step 2: Create reminder
+            const reminderResponse = await fetch(
+                `/api/patients/${patientId}/reminders`,
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        medicine_id: savedMedicineId,
+                        medicine_name: name,
+                        reminder_date: reminderDate,
+                        reminder_time: reminderTime
+                    })
+                }
+            );
+
+            await readResponse(reminderResponse);
+
+            message.style.color = "green";
+            message.textContent =
+                "Medicine and reminder added successfully!";
+
+            savedMedicineId = null;
+
+            form.reset();
+
+            await loadReminders();
+
+        } catch (error) {
+
+            message.style.color = "red";
+            message.textContent = error.message;
+
+        } finally {
+
+            submitButton.disabled = false;
+
+        }
+    });
+
+    loadReminders();
+
+</script>
+
 </body>
 </html>
-

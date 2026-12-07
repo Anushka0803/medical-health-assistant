@@ -1,5 +1,8 @@
 
-from flask import Blueprint, request, jsonify
+from flask import (
+    Blueprint, request, jsonify,
+    render_template, session, redirect, url_for
+)
 
 from backend.services.appointments.appointment_service import (
     book_appointment,
@@ -8,8 +11,28 @@ from backend.services.appointments.appointment_service import (
     cancel_appointment
 )
 
+from backend.services.patient.patient_service import get_patient_history
+
 
 appointment_bp = Blueprint("appointment", __name__)
+
+
+# Open Appointments page
+@appointment_bp.route("/appointments")
+def appointments_page():
+
+    if not session.get("patient_id"):
+        return redirect(url_for("auth.login"))
+
+    patient_id = session["patient_id"]
+
+    # Create patient record if it does not exist
+    get_patient_history(patient_id)
+
+    return render_template(
+        "appointments.html",
+        patient_id=patient_id
+    )
 
 
 # Book an appointment

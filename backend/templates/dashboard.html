@@ -159,11 +159,11 @@
     <h2>💚 HealthCare AI</h2>
 
     <div class="header-buttons">
-        <a href="{{ url_for('profile') }}" class="profile">
+        <a href="{{ url_for('auth.profile') }}" class="profile">
             👤 My Profile
         </a>
 
-        <a href="{{ url_for('logout') }}" class="logout">
+        <a href="{{ url_for('auth.logout') }}" class="logout">
             Logout
         </a>
     </div>
@@ -196,6 +196,11 @@
         <a href="/chatbot" class="card">
             <h3>🤖 AI Health Chatbot</h3>
             <p>Get helpful information through your AI health assistant.</p>
+        </a>
+
+        <a href="/agentic-ai" class="card">
+            <h3>🧠 Agentic AI Assistant</h3>
+            <p>Get personalized assistance with your medical history, medicines, reminders and appointments.</p>
         </a>
 
         <a href="/medicine-reminder" class="card">

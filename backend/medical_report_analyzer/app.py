@@ -10,10 +10,7 @@ from PIL import Image, UnidentifiedImageError
 from dotenv import load_dotenv
 from google import genai
 
-from flask import (
-    Flask, render_template_string, request,
-    send_file, session, redirect, url_for
-)
+from flask import Blueprint, render_template_string, request, send_file, session, redirect, url_for
 from werkzeug.utils import secure_filename
 
 from reportlab.lib import colors
@@ -27,28 +24,32 @@ from reportlab.lib.units import mm
 from xml.sax.saxutils import escape
 
 
+
 # --------------------------------------------------
 # 1. CONFIGURATION
 # --------------------------------------------------
 
 load_dotenv()
 
-app = Flask(__name__)
-app.secret_key = os.getenv("FLASK_SECRET_KEY", "local-demo-secret")
+# Blueprint for the main Flask application
+report_bp = Blueprint("report", __name__)
 
-UPLOAD_FOLDER = "uploads"
+# Upload folder inside the main project directory
+UPLOAD_FOLDER = os.path.abspath(
+    os.path.join(os.path.dirname(__file__), "..", "..", "uploads")
+)
+
 ALLOWED_EXTENSIONS = {"pdf", "png", "jpg", "jpeg"}
 MAX_FILE_SIZE = 10 * 1024 * 1024
 
-app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
-app.config["MAX_CONTENT_LENGTH"] = MAX_FILE_SIZE
-
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
+# Tesseract OCR configuration
 pytesseract.pytesseract.tesseract_cmd = (
-    r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+    r"D:\Tesseract-OCR\tesseract.exe"
 )
 
+# Gemini AI configuration
 api_key = os.getenv("GEMINI_API_KEY")
 client = genai.Client(api_key=api_key) if api_key else None
 
@@ -118,6 +119,7 @@ def extract_text(file_path, extension):
 # 4. PARAMETER AND REFERENCE RANGE EXTRACTION
 # --------------------------------------------------
 
+
 def extract_parameters(text):
 
     medical_data = {}
@@ -125,36 +127,45 @@ def extract_parameters(text):
 
     parameters = ["Hemoglobin", "WBC", "Platelets"]
 
-    for parameter in parameters:
+    number_pattern = r"[\d,]+(?:\.\d+)?"
 
-        value_pattern = (
-            rf"\b{parameter}\s*:\s*([\d,]+(?:\.\d+)?)"
-        )
+    # Find all supported parameter names
+    matches = list(re.finditer(
+        r"\b(Hemoglobin|WBC|Platelets)\b",
+        text,
+        re.IGNORECASE
+    ))
 
-        value_match = re.search(
-            value_pattern,
-            text,
-            re.IGNORECASE
-        )
+    for i, match in enumerate(matches):
+
+        parameter = match.group(1).capitalize()
+
+        # Keep the text belonging to this parameter
+        start = match.end()
+
+        if i + 1 < len(matches):
+            end = matches[i + 1].start()
+        else:
+            end = len(text)
+
+        section = text[start:end]
+
+        # Extract the first numeric value
+        value_match = re.search(number_pattern, section)
 
         if value_match:
             medical_data[parameter] = float(
-                value_match.group(1).replace(",", "")
+                value_match.group().replace(",", "")
             )
         else:
             medical_data[parameter] = None
 
-        range_pattern = (
-            rf"\b{parameter}\s*:.*?"
-            rf"Reference\s*Range\s*:\s*"
-            rf"([\d,]+(?:\.\d+)?)\s*[-–]\s*"
-            rf"([\d,]+(?:\.\d+)?)"
-        )
-
+        # Extract reference range
         range_match = re.search(
-            range_pattern,
-            text,
-            re.IGNORECASE | re.DOTALL
+            r"(?:Reference\s*Range\s*[:\-]?\s*)?"
+            + rf"({number_pattern})\s*[-–]\s*({number_pattern})",
+            section,
+            re.IGNORECASE
         )
 
         if range_match:
@@ -174,6 +185,11 @@ def extract_parameters(text):
 
         else:
             reference_ranges[parameter] = None
+
+    # Ensure all parameters are present
+    for parameter in parameters:
+        medical_data.setdefault(parameter, None)
+        reference_ranges.setdefault(parameter, None)
 
     return medical_data, reference_ranges
 
@@ -1085,7 +1101,7 @@ HTML_PAGE = """
 
         {% endfor %}
 
-        <a href="{{ url_for('download_report') }}" class="download">
+        <a href="{{ url_for('report.download_report') }}" class="download">
             Download PDF Report
         </a>
 
@@ -1125,7 +1141,7 @@ HTML_PAGE = """
 # 10. HOME PAGE AND UPLOAD VALIDATION
 # --------------------------------------------------
 
-@app.route("/", methods=["GET", "POST"])
+@report_bp.route("/", methods=["GET", "POST"])
 def home():
 
     error = None
@@ -1173,7 +1189,7 @@ def home():
                 else:
 
                     file_path = os.path.join(
-                        app.config["UPLOAD_FOLDER"],
+                        UPLOAD_FOLDER,
                         filename
                     )
 
@@ -1325,13 +1341,13 @@ def home():
 # 11. DOWNLOAD PDF
 # --------------------------------------------------
 
-@app.route("/download-report")
+@report_bp.route("/download-report")
 def download_report():
 
     table_data = session.get("table_data")
 
     if not table_data:
-        return redirect(url_for("home"))
+        return redirect(url_for("report.home"))
 
     filename = session.get(
         "report_filename",
@@ -1361,7 +1377,7 @@ def download_report():
 # 12. FILE SIZE ERROR HANDLER
 # --------------------------------------------------
 
-@app.errorhandler(413)
+@report_bp.app_errorhandler(413)
 def file_too_large(error):
 
     return render_template_string(
@@ -1377,11 +1393,3 @@ def file_too_large(error):
 # --------------------------------------------------
 # 13. RUN APPLICATION
 # --------------------------------------------------
-
-if __name__ == "__main__":
-
-    app.run(
-        debug=True,
-        host="127.0.0.1",
-        port=5000
-    )
